@@ -2,7 +2,9 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Session 45: issue #1 reopened by comment on v1.1, fixed, not released.** Report: in the Abilities list (rules
+- **Session 45: issue #1 follow-up fixed, v1.2 published** (GitHub release v1.2, crc32 0B2266B8, BPS 1363415 bytes
+  verified; tour + popups_qa3 waived by the owner, D18; proof image `issue1_v12_proof.png` attached to the release and
+  posted on the issue with the reply). Report on v1.1: in the Abilities list (rules
   help, Start in the hand phase > 【Abilities】) the cursor covered '【Bo' and stale tiles showed right of the labels
   (RetroArch state + srm, `work/states/issue1_v11_abilities.state9`, `work/issue1b/`). (1) Only ability rows
   D6E884-D6E8FC had been padded; all 58 (to D6EB30) now are [81][40] + label padded to the JP's 5 cells, fit rule
@@ -12,9 +14,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
   whose ink starts 11 px into its cell. `tools/patches.py` moves it 8 px left (9 `movs r1` sites at 0x04237C..
   0x0429C8), so both lists keep a 3 px gap (also fixes the topic list's smaller overlap in `work/issue1/help_cmp2.png`).
   Shots `work/issue1b/fix2.png`; full walk `work/issue1b/rh` (tools/routes/rules_help.txt). Build sha1 753f0260aa22..,
-  check.py 38 passed, smoke ok, warp battle_tutorial ok. Next: v1.2 via `tools/release.py` when the owner says, and
-  reply on issue #1 (also: the reporter notes the WonderSwan port has no Mani requirement for summoning; the GBA rule
-  is game content).
+  check.py 38 passed, smoke ok, warp battle_tutorial ok. The reporter notes the WonderSwan port has no Mani
+  requirement for summoning; the GBA rule is game content (said so in the reply). Next: wait for the reporter.
 
 - **Session 44: issue #1 fixed** (player report on v1.0; save + 3 RetroArch mGBA states in `work/states/issue1/`,
   read with new `tools/debug/ra_state.py render|oam|dump`). Build sha1 6cf2462ade31.., check.py 38 passed, smoke ok,
