@@ -256,6 +256,16 @@ PATCHES = [
     # BG0 chars 0x4000, screens 0xF000 / 0xF800, so both still fit.
     (0x05AAA0, bytes.fromhex('8022'), bytes.fromhex('a422'), 'link-error wallpaper copy 0x2000 -> 0x2900 (328 tiles)'),
     (0x05AAC4, bytes.fromhex('8a22'), bytes.fromhex('9022'), 'link-error overlay copy 0x4500 -> 0x4800 (288 tiles)'),
+] + [
+    # Rules-help lists (Start in the hand phase): the cursor (0x0801997C r0 kind, r1 x, r2 y; OBJ ink x+3..x+12)
+    # sits right before the JP 【, whose ink starts 11 px into its cell; the English 【 inks from x+0, so the cursor
+    # covered it ('【Bo', issue #1 v1.1 report). Move it 8 px left: topic list x 8 -> 0 (text cell at 16), ability
+    # list x 24 -> 16 (rows keep a blank first cell, text at 32). x 0xF8 hides it and is left alone.
+    (off, bytes.fromhex('0821'), bytes.fromhex('0021'), 'rules-help topic cursor: movs r1, #8 -> #0')
+    for off in (0x04237C, 0x042598, 0x0425DE, 0x0426D8, 0x0427EA)
+] + [
+    (off, bytes.fromhex('1821'), bytes.fromhex('1021'), 'rules-help ability cursor: movs r1, #0x18 -> #0x10')
+    for off in (0x0424F2, 0x0428BC, 0x042902, 0x0429C8)
 ]
 NAME_PTRS = (0xE6163C, 0xE61640, 0xE61644)   # surname, given name, deck name (u32 ROM pointers)
 NAME_CODES = 3

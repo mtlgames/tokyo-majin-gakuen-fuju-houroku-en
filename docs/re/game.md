@@ -38,6 +38,12 @@ index 0-9) copies one 16x16 icon to OBJ tile 1 + 4i when the mode is 1 or 0x16, 
 outside battle the card panel 0x08020F40 calls it for card class 0x10 (Land cards), so a Land card view in the deck
 editor / shop fills tiles 704-743 (`tools/patches.py` TAB_RESTORE).
 
+Sprites and the menu cursor (issue #1, session 45): the OAM shadow is **0x03005670** (attr1 written at 0x08001A8C
+from object +0x24 x, +0x28 y, plus scroll u16s 0x03003584 / 0x03005070). 0x08001388 spawns / moves an object
+(r2 x, r3 y). The shared menu cursor is **0x0801997C** (r0 kind, r1 x, r2 y; 47 callers), its arrow inked at
+x+3..x+12; x 0xF8 hides it. The rules-help module 0x08042xxx passes x=8 for the topic list and x=24 for the ability
+list (`tools/patches.py` moves both 8 px left for the English 【).
+
 ## Story position
 - **Chapter byte 0x03005AA8** (0..39) indexes scene table B 0x08D82078 (40 chapter scenes; B[0] = opening).
 - Chapter end (0x0805E37C): next mode/param from the 41x2-byte table 0x08D7919D (`mode, param`; mode 6 for every

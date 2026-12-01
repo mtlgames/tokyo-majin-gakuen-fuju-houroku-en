@@ -97,8 +97,11 @@ LABEL_LO, LABEL_HI = 0xCF64E8, 0xCF6800
 TUTORIAL_LO, TUTORIAL_HI = 0xD63B68, 0xD64ADC
 ICON_X = 5
 # Rules-help topic lists (Start in the hand phase): each row is drawn over the previous screen's tiles and only its
-# own cells get cleared, so it must take exactly as many units as the JP (pad with [81][40], issue #1).
-HELP_LIST_LO, HELP_LIST_HI = 0xD6E71C, 0xD6E908
+# own cells get cleared, so it must take exactly as many units as the JP (pad with [81][40], issue #1). The ability
+# list (D6E884-D6EB30, JP '　【耐性】') keeps its first cell blank: the cursor sits there (moved 8 px left for the
+# English 【, tools/patches.py rules-help cursor), so the row starts with [81][40] (issue #1, v1.1 report). The game
+# draws only as many cells as the JP has, so the padded row must not be longer either.
+HELP_LIST_LO, HELP_LIST_HI = 0xD6E71C, 0xD6EB3C
 
 
 def label_problems(en, enc):
@@ -326,6 +329,8 @@ def problems(row, en, enc):
         u, ju = measure(en_pages[0][0], enc)[1], cells(jp_pages[0][0])
         if u != ju:
             out.append('help list row: %d units, the JP clears %d (pad with [81][40])' % (u, ju))
+        if row['jp'].startswith('　') and not en.startswith('[81][40]'):
+            out.append('ability list row: the cursor sits on the first cell: start with [81][40]')
     return out
 
 
